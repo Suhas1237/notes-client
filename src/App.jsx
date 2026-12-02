@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
-import { getNotes } from "./api";
+import { getNotes, createNote } from "./api";
 import NoteList from "./components/NoteList";
+import NoteForm from "./components/NoteForm";
 
 function App() {
   const [notes, setNotes] = useState([]);
@@ -20,9 +21,19 @@ function App() {
     load();
   }, []);
 
+  async function handleAdd(title) {
+    try {
+      const newNote = await createNote(title);
+      setNotes([...notes, newNote]);
+    } catch (err) {
+      setError(err.message);
+    }
+  }
+
   return (
     <div className="app">
       <h1>Notes</h1>
+      <NoteForm onAdd={handleAdd} />
       {loading && <p>Loading...</p>}
       {error && <p className="error">{error}</p>}
       {!loading && !error && <NoteList notes={notes} />}
