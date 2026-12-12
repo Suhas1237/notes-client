@@ -1,4 +1,5 @@
 const API_URL = "http://localhost:3000/api/notes";
+const AUTH_URL = "http://localhost:3000/api/auth";
 
 export async function getNotes() {
   const res = await fetch(API_URL);
@@ -29,4 +30,16 @@ export async function updateNote(id, title) {
 export async function deleteNote(id) {
   const res = await fetch(`${API_URL}/${id}`, { method: "DELETE" });
   if (!res.ok) throw new Error(`Failed to delete note (${res.status})`);
+}
+
+export async function loginUser(email, password) {
+  const res = await fetch(`${AUTH_URL}/login`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    credentials: "include",
+    body: JSON.stringify({ email, password }),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || "Login failed");
+  return data;
 }

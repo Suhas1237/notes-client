@@ -1,42 +1,20 @@
-import { useState, useEffect } from "react";
-import { getNotes, createNote } from "./api";
-import NoteList from "./components/NoteList";
-import NoteForm from "./components/NoteForm";
+import { Routes, Route, Link } from "react-router-dom";
+import Home from "./pages/Home";
+import About from "./pages/About";
+import Login from "./pages/Login";
 
 function App() {
-  const [notes, setNotes] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-
-  useEffect(() => {
-    async function load() {
-      try {
-        setNotes(await getNotes());
-      } catch (err) {
-        setError(err.message);
-      } finally {
-        setLoading(false);
-      }
-    }
-    load();
-  }, []);
-
-  async function handleAdd(title) {
-    try {
-      const newNote = await createNote(title);
-      setNotes([...notes, newNote]);
-    } catch (err) {
-      setError(err.message);
-    }
-  }
-
   return (
     <div className="app">
-      <h1>Notes</h1>
-      <NoteForm onAdd={handleAdd} />
-      {loading && <p>Loading...</p>}
-      {error && <p className="error">{error}</p>}
-      {!loading && !error && <NoteList notes={notes} />}
+      <nav>
+        <Link to="/">Home</Link> | <Link to="/about">About</Link> |{" "}
+        <Link to="/login">Login</Link>
+      </nav>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/login" element={<Login />} />
+      </Routes>
     </div>
   );
 }
